@@ -27,9 +27,13 @@ class Solution:
         return ans
 ```
 # Discussion
+### Use case
+* Set up: All files need to be read and stored as keys in the hash map. 
+* Query time: Give a new file, hash the content of this file and search in the hash map if there are other entries in the same slot. 
+### Problems
+* False positives: Different files share the same hash and therefore allocated to the same slot. 
+* Storage: If we keep the key as file content, that would be too large. 
 ### If the file content is very large (GB level), how will you modify your solution?
-Answer:
-
 Avoid reading entire file contents into memory.
 
 Instead, compute a hash of the content (e.g., SHA-256 or MD5) using streaming (chunked) reads.
